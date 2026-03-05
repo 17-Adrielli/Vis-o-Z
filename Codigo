@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Visão Z</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Trebuchet MS', Arial, sans-serif;
+}
+
+body{
+  background:#f1e8d8; /* bege */
+  color:#222;
+}
+
+header{
+  background:#111; /* preto */
+  color:#f5d37a;   /* dourado */
+  padding:50px;
+  text-align:center;
+  border-bottom:5px solid #b22222; /* vermelho */
+  position:relative;
+}
+
+header h1{
+  font-size:50px;
+  letter-spacing:4px;
+}
+
+header p{
+  color:#ddd;
+  margin-top:10px;
+}
+
+header .eagle{
+  position:absolute;
+  top:10px;
+  left:20px;
+  font-size:70px;
+  color:#f5d37a;
+  text-shadow:2px 2px #b22222;
+}
+
+nav{
+  background:#000;
+  padding:15px;
+  text-align:center;
+}
+
+nav button{
+  background:none;
+  border:2px solid #f5d37a;
+  color:#f5d37a;
+  margin:5px;
+  padding:8px 14px;
+  font-weight:bold;
+  cursor:pointer;
+  border-radius:6px;
+  transition:0.3s;
+}
+
+nav button:hover{
+  background:#b22222;
+  border-color:#b22222;
+  color:white;
+}
+
+.page{
+  display:none;
+  max-width:1000px;
+  margin:40px auto;
+  padding:30px;
+  background:white;
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.page.active{
+  display:block;
+}
+
+h2{
+  color:#b22222;
+  margin-bottom:15px;
+}
+
+h3{
+  color:#111;
+  margin-top:20px;
+}
+
+.back{
+  margin-top:20px;
+  background:#111;
+  color:#f5d37a;
+  padding:10px 15px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.back:hover{
+  background:#b22222;
+  color:white;
+}
+
+a{
+  color:#b22222;
+  text-decoration:none;
+}
+
+a:hover{
+  text-decoration:underline;
+}
+
+/* Chat */
+#chatMessages{
+  border:1px solid #ccc;
+  padding:10px;
+  height:200px;
+  overflow-y:auto;
+  margin-bottom:10px;
+  background:#fafafa;
+  border-radius:5px;
+}
+
+#chatInput{
+  width:80%;
+  padding:8px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+
+#sendBtn{
+  padding:8px 12px;
+  background:#111;
+  color:#f5d37a;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+#sendBtn:hover{
+  background:#b22222;
+  color:white;
+}
+
+/* Formulário de contato */
+form{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+form input, form textarea{
+  padding:10px;
+  border:1px solid #ccc;
+  border-radius:6px;
+}
+
+form button{
+  background:#111;
+  color:#f5d37a;
+  padding:10px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+form button:hover{
+  background:#b22222;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eagle">🦅</div>
+  <h1>VISÃO Z</h1>
+  <p>Atitude • Cultura • Identidade</p>
+</header>
+
+<nav>
+  <button onclick="showPage('inicio')">Tela Inicial</button>
+  <button onclick="showPage('eventos')">Eventos</button>
+  <button onclick="showPage('debate')">Debate</button>
+  <button onclick="showPage('contato')">Contato</button>
+</nav>
+
+<div id="inicio" class="page active">
+  <h2>Sobre a Visão Z</h2>
+  <p>
+    A <strong>Visão Z</strong> é uma revista jovem inspirada em identidade,
+    força e autenticidade da nova geração.
+  </p>
+  <h3>Significado do Nome</h3>
+  <p>
+    O nome <strong>Visão Z</strong> representa nosso olhar atento às tendências do mundo atual, 
+    acompanhando as mudanças culturais, sociais e tecnológicas que moldam a juventude.
+  </p>
+  <h3>Missão</h3>
+  <p>
+    Informar, inspirar e conectar jovens por meio de conteúdos relevantes, 
+    promovendo conhecimento, reflexão e engajamento sobre o mundo contemporâneo.
+  </p>
+  <h3>Visão</h3>
+  <p>
+    Ser uma plataforma criada por jovens e para jovens, 
+    fortalecendo a identidade da geração Z e dando voz às suas ideias e perspectivas.
+  </p>
+  <h3>Valores</h3>
+  <p>
+    Respeito à diversidade, autenticidade, inclusão e valorização da cultura jovem, 
+    sempre com responsabilidade, criatividade e inovação.
+  </p>
+  <h3>Fique por dentro dos principais acontecimentos da juventude:</h3>
+  <ul>
+    <li>Shows e festivais</li>
+    <li>Encontros culturais</li>
+    <li>Eventos universitários</li>
+    <li>Feiras e exposições</li>
+  </ul>
+</div>
+
+<div id="eventos" class="page">
+  <h2>Eventos</h2>
+  <p><strong>Eventos patrocinados pela Visão Z</strong></p>
+  <button onclick="showPage('diaMulheres')">Dia das Mulheres</button>
+  <button class="back" onclick="showPage('inicio')">Voltar</button>
+</div>
+
+<div id="diaMulheres" class="page">
+  <h2>Dia das Mulheres</h2>
+  <p>
+    Competição entre salas com foco em conhecimentos sobre mulheres na história, 
+    suas conquistas e impacto cultural. Uma oportunidade de aprendizado, 
+    valorização da igualdade e reconhecimento da força feminina.
+  </p>
+  <button class="back" onclick="showPage('eventos')">Voltar</button>
+</div>
+
+<div id="debate" class="page">
+  <h2>Debate Jovem</h2>
+  <p>Compartilhe suas ideias:</p>
+  <div id="chatMessages"></div>
+  <input type="text" id="chatInput" placeholder="Digite sua mensagem...">
+  <button id="sendBtn">Enviar</button>
+  <br><br>
+  <button class="back" onclick="showPage('inicio')">Voltar</button>
+</div>
+
+<div id="contato" class="page">
+  <h2>Contato</h2>
+  <p>E-mail: <a href="mailto:visaoz.contato@gmail.com">visaoz.contato@gmail.com</a></p>
+  <p>Instagram: <a href="https://www.instagram.com/visaoz.espro?igsh=MW1hb3IyMjNocDM4dg==" target="_blank">@visaoz.espro</a></p>
+  
+  <h3>Envie sua mensagem</h3>
+  <form action="mailto:visaoz.contato@gmail.com" method="post" enctype="text/plain">
+    <input type="text" name="nome" placeholder="Seu nome" required>
+    <input type="email" name="email" placeholder="Seu e-mail" required>
+    <textarea name="mensagem" rows="5" placeholder="Digite sua mensagem..." required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+  
+  <button class="back" onclick="showPage('inicio')">Voltar</button>
+</div>
+
+<script>
+function showPage(id){
+  const pages=document.querySelectorAll('.page');
+  pages.forEach(page=>page.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+const chatMessages=document.getElementById('chatMessages');
+const chatInput=document.getElementById('chatInput');
+const sendBtn=document.getElementById('sendBtn');
+
+sendBtn.addEventListener('click',()=>{
+  const msg=chatInput.value.trim();
+  if
